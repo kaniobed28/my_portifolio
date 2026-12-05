@@ -160,8 +160,6 @@ export const services = [
 ];
 
 export const archive = [
-  { name: 'Covar', kind: 'Car-pooling app', stack: 'Web', href: 'https://car-pooling-five.vercel.app' },
-  { name: 'Verbo', kind: 'Language-learning app', stack: 'Flutter · Firebase', href: 'https://verbo-obed.netlify.app/' },
   { name: 'Memory Flashcards', kind: 'Study tool', stack: 'React', href: 'https://mfcard.vercel.app' },
   { name: 'Birthing Lovers Network', kind: 'Community site', stack: 'Flutter', href: 'https://birthingloversnetwork.netlify.app/' },
   { name: 'SPEC-GEN', kind: 'Spec generator', stack: 'React', href: 'https://spec-generator.netlify.app/' },
