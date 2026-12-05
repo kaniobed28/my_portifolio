@@ -1,8 +1,19 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+beforeAll(() => {
+  // jsdom has no IntersectionObserver; framer-motion's whileInView needs one.
+  window.IntersectionObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+});
+
+test('renders the hero and every featured product', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Obed Kani/i);
+  ['Dropping', 'Campus Sell', 'Ghana Room Finder', 'Mntzion Map', 'TapPay'].forEach((name) => {
+    expect(screen.getByRole('heading', { level: 3, name })).toBeInTheDocument();
+  });
 });
